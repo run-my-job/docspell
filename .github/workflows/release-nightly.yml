@@ -1,11 +1,8 @@
 name: Release Nightly
-on:
-  push:
-    branches:
-      - "master"
+on: push
 jobs:
   release-nightly:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       fail-fast: true
     steps:
@@ -14,7 +11,8 @@ jobs:
           fetch-depth: 0
       - uses: cachix/install-nix-action@v31
       - name: Set current version
-        run:  echo "DOCSPELL_VERSION=$(cat version.sbt | grep version | cut -d= -f2 | xargs)" >> $GITHUB_ENV
+        run: echo "DOCSPELL_VERSION=$(cat version.sbt | grep version | cut -d= 
+          -f2 | xargs)" >> $GITHUB_ENV
       - name: sbt ci ${{ github.ref }}
         run: nix develop .#ci --command sbt ci
       - name: sbt make-pkg (${{ env.DOCSPELL_VERSION }})

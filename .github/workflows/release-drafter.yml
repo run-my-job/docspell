@@ -1,13 +1,9 @@
 name: Release Drafter
 
-on:
-  push:
-    branches:
-      - master
-
+on: push
 jobs:
   update_release_draft:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: release-drafter/release-drafter@v6
         env:
